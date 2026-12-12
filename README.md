@@ -56,6 +56,8 @@ bash scripts/install_apt_deps.sh
 sudo adduser "$USER" kvm
 ```
 
+> Notes: On Ubuntu 24.04 LTS, see [Dependencies](README.md#dependencies) for a known issue with `virtme-ng`.
+
 Log out and back in after changing group membership. Then, from the source
 root, choose writable locations for the install, build, and output trees. These
 generic values are suitable for a disposable local build and may be changed:
@@ -120,6 +122,13 @@ tools:
 
 ```sh
 bash scripts/install_apt_deps.sh
+```
+
+**Ubuntu 24.04 LTS:** The `virtme-ng` package from apt (version 1.22) is too old. Install a newer version (1.42 or later) with `pipx` instead:
+
+```bash
+sudo apt remove virtme-ng
+pipx install virtme-ng
 ```
 
 ### KVM access
